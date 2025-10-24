@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    image: kevin401099/home
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/kevin?useSSL=false&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=kevin
+      - SPRING_DATASOURCE_PASSWORD=Kevin401099
+      - SPRING_PROFILES_ACTIVE=production
+    depends_on:
+      - mysql
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "sleep", "5"]  # Delay for 5 seconds
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: 1230123
+      MYSQL_DATABASE: kevin
+      MYSQL_USER: kevin
+      MYSQL_PASSWORD: Kevin401099
+    ports:
+      - "3306:3306"

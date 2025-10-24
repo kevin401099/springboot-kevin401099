@@ -1,6 +1,7 @@
 package com.kevin.home.master;
 
 import java.beans.PropertyDescriptor;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,9 +17,9 @@ import jakarta.persistence.MappedSuperclass;
 @MappedSuperclass
 public class MasterDomain {
 	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Comment("id")
+//	@Id
+//	@GeneratedValue(strategy = GenerationType.IDENTITY)
+//	@Comment("id")
 	private Long id;
 
 	public Long getId() {
@@ -28,4 +29,5 @@ public class MasterDomain {
 	public void setId(Long id) {
 		this.id = id;
 	}
+	
 }

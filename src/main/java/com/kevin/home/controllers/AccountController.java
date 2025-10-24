@@ -9,13 +9,4 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/account")
 public class AccountController {
 	
-	@GetMapping("/login")
-	public ResponseEntity<String> login(){
-		return ResponseEntity.ok("Login from API");
-	}
-	
-	@GetMapping("/logout")
-	public ResponseEntity<String> lougout(){
-		return ResponseEntity.ok("Logout from API");
-	}
 }

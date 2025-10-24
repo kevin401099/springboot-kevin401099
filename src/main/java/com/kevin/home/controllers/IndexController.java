@@ -8,10 +8,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class IndexController {
 	
-	@GetMapping({"/","/index"})
-	public String index(@RequestParam(value = "name", defaultValue = "world", required = true) String name
-			, Model model) {
-		model.addAttribute("name", name);
+	@GetMapping({"/","/index","/login"})
+	public String index() {
 		return "index";
+	}
+	
+	@GetMapping({"/home"})
+	public String home() {
+		return "home";
 	}
 }
